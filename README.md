@@ -10,11 +10,11 @@
 
 ```
 sudo apt install postgresql -y
-wget https://repo.zabbix.com/zabbix/7.2/release/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_7.2+ubuntu24.04_all.deb
-dpkg -i zabbix-release_latest_7.2+ubuntu24.04_all.deb
+wget https://repo.zabbix.com/zabbix/6.0/debian/pool/main/z/zabbix-release/zabbix-release_latest_6.0+debian12_all.deb
+dpkg -i zabbix-release_latest_6.0+debian12_all.deb
 apt update
 
-apt install zabbix-server-pgsql zabbix-frontend-php php8.3-pgsql zabbix-apache-conf zabbix-sql-scripts zabbix-agent
+apt install zabbix-server-pgsql zabbix-frontend-php php8.3-pgsql zabbix-apache-conf zabbix-sql-scripts
 
 sudo -u postgres createuser --pwprompt zabbix
 sudo -u postgres createdb -O zabbix zabbix
@@ -51,14 +51,14 @@ host2
 4.Список использованных команд
 
 ```
-wget https://repo.zabbix.com/zabbix/7.2/release/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_7.2+ubuntu24.04_all.deb
-dpkg -i zabbix-release_latest_7.2+ubuntu24.04_all.deb
+wget https://repo.zabbix.com/zabbix/6.0/debian/pool/main/z/zabbix-release/zabbix-release_latest_6.0+debian12_all.deb
+dpkg -i zabbix-release_latest_6.0+debian12_all.deb
 apt update
 
-apt install zabbix-agent2
-
-apt install zabbix-agent2-plugin-mongodb zabbix-agent2-plugin-mssql zabbix-agent2-plugin-postgresql
+apt install zabbix-agent
 
 systemctl restart zabbix-agent2
 systemctl enable zabbix-agent2
 ```
+
+5.На хостах host1 и host2 отредактирован /etc/zabbix/zabbix_agentd.conf устанавливая настройки сервера и детализацию логов
